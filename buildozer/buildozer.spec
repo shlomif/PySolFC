@@ -38,7 +38,8 @@ version.filename = %(source.dir)s/version.txt
 
 # (list) Application requirements
 # comma separated e.g. requirements = sqlite3,kivy
-requirements = python3,kivy,pysol-cards,configobj,attrs
+# requirements = python3,kivy,pysol-cards,configobj,attrs
+requirements = python3,kivy,configobj,attrs,pysol-cards
 
 # (str) Custom source folders for requirements
 # Sets custom source for any requirements with recipes
@@ -137,7 +138,7 @@ android.ndk = 28c
 # (bool) If True, then automatically accept SDK license
 # agreements. This is intended for automation only. If set to False,
 # the default, you will be shown the license when first running
-# buildozer.
+PROJECT INSTALL STAGE FOR ARCH# buildozer.
 # android.accept_sdk_license = False
 
 # (str) Android entry point, default is ok for Kivy-based app
@@ -172,7 +173,7 @@ android.extra_manifest_application_arguments = ./src/manifest/extra_attributes.x
 #android.blacklist_src =
 
 # (list) List of Java .jar files to add to the libs so that pyjnius can access
-# their classes. Don't add jars that you do not need, since extra jars can slow
+# their classes. Don't add jarPROJECT INSTALL STAGE FOR ARCHs that you do not need, since extra jars can slow
 # down the build process. Allows wildcards matching, for example:
 # OUYA-ODK/libs/*.jar
 #android.add_jars = foo.jar,bar.jar,path/to/more/*.jar
@@ -269,7 +270,8 @@ android.enable_androidx = True
 
 # (list) The Android archs to build for, choices: armeabi-v7a, arm64-v8a, x86, x86_64
 # In past, was `android.arch` as we weren't supporting builds for multiple archs at the same time.
-android.archs = arm64-v8a, armeabi-v7a
+#android.archs = arm64-v8a,armeabi-v7a
+android.archs = arm64-v8a
 #android.archs = x86
 #android.archs = x86_64
 #android.archs = armeabi-v7a
@@ -315,10 +317,19 @@ android.debug_artifact = apk
 p4a.branch = develop
 
 # (str) python-for-android specific commit to use, defaults to HEAD, must be within p4a.branch
-p4a.commit = 5f5a46dae0b9c9a986ef90842396a0ef9e7b95d1
+# p4a.commit = a3775666321f3d87d5517afd07c7b2e4eccad389
+
+# 251026 (just before python3.14)
+# p4a.commit = 3762c88c56e3443efb8eba2a02a2604b680240fd
+# 260509 (release 2026-05-09):
+p4a.commit = 0d1977c40e4cd43b31b003128cbb48ab1bcaf8eb
+# 260525:
+# p4a.commit = 4174efe23883907abfa6ae805332dc4db745f888
+#newest master:
+# p4a.commit = e772ad93f20a61c0bbe1cf8955e073cfb41062e1
 
 # (str) python-for-android git clone directory (if empty, it will be automatically cloned from github)
-#p4a.source_dir = /home/lb/SourcePackages/python-for-android/python-for-android
+# p4a.source_dir = /home/lb/SourcePackages/python-for-android/python-for-android
 
 # (str) The directory in which python-for-android should look for your own build recipes (if any)
 #p4a.local_recipes =
@@ -444,3 +455,9 @@ warn_on_root = 1
 [app@test]
 title = PySolFC.test
 package.name = pysolfc.test
+
+[app@arm32]
+android.archs = armeabi-v7a
+
+[app@arm64]
+android.archs = arm64-v8a

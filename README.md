@@ -25,6 +25,10 @@ much and that it has been a time sink for him. (Also see
 [some large-scale features](https://github.com/shlomif/PySolFC/issues) that
 can be implemented.
 
+## Translations
+
+[![Translation status](https://hosted.weblate.org/widget/pysolfc/svg-badge.svg)](https://hosted.weblate.org/engage/pysolfc/) Help translate this project on [Weblate](https://hosted.weblate.org/projects/pysolfc/)
+
 # Screenshots
 
 ![Screenshot of PySol FC](https://i.imgur.com/jQkTGwf.jpg)

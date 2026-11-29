@@ -8,8 +8,9 @@ msgstr ""
 "Project-Id-Version: PySolFC 3.7.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-26 17:43+0100\n"
-"PO-Revision-Date: 2026-11-26 17:48+0000\n"
-"Last-Translator: \"Joe R.\" <joeraz@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-11-29 14:06+0000\n"
+"Last-Translator: bittin1ddc447d824349b2 "
+"<bittin1ddc447d824349b2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/pysolfc/pysolfc-"
 "ui/sv/>\n"
 "Language: sv\n"
@@ -718,10 +719,8 @@ msgid "Loading cardset %s..."
 msgstr "Läser in kortuppsättningen %s..."
 
 #: pysollib/app.py:931
-#, fuzzy
-#| msgid "Invalid or damaged %s save file"
 msgid "Invalid or damaged cardset"
-msgstr "Ogiltig eller skadad sparfil för %s"
+msgstr "Ogiltigt eller skadat kortset"
 
 #: pysollib/app.py:973
 msgid "Cardset load error"
@@ -768,10 +767,8 @@ msgid "Dashavatara Ganjifa"
 msgstr "Dashavatara Ganjifa"
 
 #: pysollib/app.py:1031
-#, fuzzy
-#| msgid "Trumps only"
 msgid "Trump only"
-msgstr "Endast trumf"
+msgstr "Trumf endast"
 
 #: pysollib/app.py:1037 pysollib/resource.py:230 pysollib/resource.py:329
 msgid "Matching"
@@ -2575,29 +2572,23 @@ msgstr "%s – hjälp"
 
 #: pysollib/hint.py:1131 pysollib/hint.py:1453
 msgid "Duplicate cards in input"
-msgstr ""
+msgstr "Dubbla kort i indata"
 
 #: pysollib/hint.py:1173 pysollib/hint.py:1494
-#, fuzzy
-#| msgid ""
-#| "\n"
-#| "Cards in Foundations: "
 msgid "Invalid Foundations line"
-msgstr ""
-"\n"
-"Kort i grundhögarna: "
+msgstr "Ogiltig grundrad"
 
 #: pysollib/hint.py:1189
 msgid "Invalid Freecells line"
-msgstr ""
+msgstr "Ogiltig Freecell rad"
 
 #: pysollib/hint.py:1199 pysollib/hint.py:1500
 msgid "Invalid column text"
-msgstr ""
+msgstr "Ogiltig kolumntext"
 
 #: pysollib/hint.py:1205
 msgid "Missing cards in input"
-msgstr ""
+msgstr "Saknar kort i indata"
 
 #: pysollib/kivy/androidrot.py:29
 msgid "screen rotation disabled"
@@ -2671,28 +2662,20 @@ msgid "Random game"
 msgstr "Slumpmässigt spel"
 
 #: pysollib/kivy/menubar.py:367
-#, fuzzy
-#| msgid "&Games played"
 msgid "Games played"
-msgstr "&Spelade spel"
+msgstr "Spel spelade"
 
 #: pysollib/kivy/menubar.py:371
-#, fuzzy
-#| msgid "Games played and &won"
 msgid "Games played and won"
-msgstr "Spelade och &vunna spel"
+msgstr "Spel spelade och vunna"
 
 #: pysollib/kivy/menubar.py:375
-#, fuzzy
-#| msgid "Games played and &not won"
 msgid "Games played and not won"
-msgstr "Spelade men &inte vunna spel"
+msgstr "Spel spelade och förlorade"
 
 #: pysollib/kivy/menubar.py:379
-#, fuzzy
-#| msgid "Games not &played"
 msgid "Games not played"
-msgstr "Inte s&pelade spel"
+msgstr "Spel inte spelade"
 
 #: pysollib/kivy/menubar.py:384
 msgid "Load"
@@ -2847,7 +2830,7 @@ msgstr "Meddela när du har kört fast"
 
 #: pysollib/kivy/menubar.py:689
 msgid "Game-specific options"
-msgstr ""
+msgstr "Spelspecifika alternativ"
 
 #: pysollib/kivy/menubar.py:694
 msgid "Show removed tiles (in Mahjongg games)"
@@ -2858,10 +2841,8 @@ msgid "Show hint arrow (in Shisen-Sho games)"
 msgstr "Visa tipspil (i Shisen-Sho-spel)"
 
 #: pysollib/kivy/menubar.py:704
-#, fuzzy
-#| msgid "Show hint arrow (in Shisen-Sho games)"
 msgid "Show free match count (in Mahjongg/Shisen-Sho games)"
-msgstr "Visa tipspil (i Shisen-Sho-spel)"
+msgstr "Visa antal fria matcher (i Mahjongg/Shisen-Sho-spel)"
 
 #: pysollib/kivy/menubar.py:710
 msgid "Show cascade (in Match Three games)"
@@ -2880,10 +2861,8 @@ msgid "Language"
 msgstr "Språk"
 
 #: pysollib/kivy/menubar.py:734 pysollib/ui/tktile/menubar.py:161
-#, fuzzy
-#| msgid "Default"
 msgid "Default (System)"
-msgstr "Standard"
+msgstr "Standard (System)"
 
 #: pysollib/kivy/menubar.py:748
 msgid "Sound"
@@ -4140,10 +4119,9 @@ msgid "Unable to service request:\n"
 msgstr "Kan inte utföra begäran:\n"
 
 #: pysollib/pysolgtk/tkhtml.py:538 pysollib/ui/tktile/tkhtml.py:436
-#, fuzzy, python-format
-#| msgid "%s HTML Problem"
+#, python-format
 msgid "%(app)s HTML Problem"
-msgstr "%s – HTML-problem"
+msgstr "%(app)s HTML-problem"
 
 #: pysollib/pysolgtk/tkstats.py:70 pysollib/stats.py:212
 #: pysollib/tile/tkstats.py:390 pysollib/tk/tkstats.py:412
@@ -4687,10 +4665,8 @@ msgid "Talon."
 msgstr "Talong."
 
 #: pysollib/stack.py:2298
-#, fuzzy
-#| msgid "Invalid game number"
 msgid "Invalid move"
-msgstr "Ogiltigt givnummer"
+msgstr "Ogiltigt drag"
 
 #: pysollib/stack.py:2354 pysollib/stack.py:3233
 msgid "Reserve. No building."
@@ -5927,7 +5903,7 @@ msgstr "Meddelande när du &kört fast"
 
 #: pysollib/ui/tktile/menubar.py:745
 msgid "&Game-specific options"
-msgstr ""
+msgstr "&Spelspecifika alternativ"
 
 #: pysollib/ui/tktile/menubar.py:747
 msgid "&Show removed tiles (in Mahjongg games)"
@@ -5938,10 +5914,8 @@ msgid "Show hint &arrow (in Shisen-Sho games)"
 msgstr "Visa tips&pil (i Shisen-Sho-spel)"
 
 #: pysollib/ui/tktile/menubar.py:755
-#, fuzzy
-#| msgid "Show hint arrow (in Shisen-Sho games)"
 msgid "Show free match c&ount (in Mahjongg/Shisen-Sho games)"
-msgstr "Visa tipspil (i Shisen-Sho-spel)"
+msgstr "Visa a&ntal fria matchningar (i Mahjongg/Shisen-Sho-spel)"
 
 #: pysollib/ui/tktile/menubar.py:759
 msgid "Show ca&scade (in Match Three games)"
@@ -5956,10 +5930,8 @@ msgid "A&uto-remove first card (in Pegged games)"
 msgstr "Ta a&utomatiskt bort den första pinnen (i pinspel)"
 
 #: pysollib/ui/tktile/menubar.py:771
-#, fuzzy
-#| msgid "Language"
 msgid "Lan&guage"
-msgstr "Språk"
+msgstr "Spr&åk"
 
 #: pysollib/ui/tktile/menubar.py:775
 msgid "&Sound..."

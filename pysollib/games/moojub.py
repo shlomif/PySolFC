@@ -291,7 +291,7 @@ class FourKingdoms(Game):
         elif stack.cap.base_rank == JACK:
             stacktype = _("Jack") + " " + _("Castle")
         if len(stack.cards) == 0:
-            return stacktype + " - " + SUITS_PL[stack.cap.base_suit]
+            return stacktype + " - " + _(SUITS_PL[stack.cap.base_suit])
         return stacktype + " - " + self.parseCard(stack.cards[cardindex])
 
 

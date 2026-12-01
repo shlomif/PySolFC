@@ -171,7 +171,7 @@ class DerKleineNapoleon(Game):
         t = ""
         f = self.s.foundations[0]
         if f.cards:
-            t = RANKS[f.cards[0].rank]
+            t = _(RANKS[f.cards[0].rank])
             dir = self.getFoundationDir()
             if dir == 1:
                 t = t + _(" Ascending")

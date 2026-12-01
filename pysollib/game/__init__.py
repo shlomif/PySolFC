@@ -1709,9 +1709,9 @@ class Game:
         if not card.face_up:
             return _("Face-down")
         if card.suit > 3:
-            return COLORS[card.rank] + " " + _("Joker")
-        suit = SUITS_PL[card.suit]
-        rank = RANKS[card.rank]
+            return _(COLORS[card.rank]) + " " + _("Joker")
+        suit = _(SUITS_PL[card.suit])
+        rank = _(RANKS[card.rank])
         return rank + " - " + suit
 
     def parseEmptyStack(self, stack):
@@ -1722,7 +1722,7 @@ class Game:
                 if stack.cap.base_suit == 4:
                     return _("Foundation") + " - " + _("Joker")
                 return (_("Foundation") + " - " +
-                        SUITS_PL[stack.cap.base_suit])
+                        _(SUITS_PL[stack.cap.base_suit]))
         return _("Empty stack")
 
     def parseGameInfo(self):

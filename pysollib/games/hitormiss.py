@@ -133,7 +133,7 @@ class HitOrMiss(Game):
     def updateText(self):
         if self.preview > 1:
             return
-        self.texts.base_rank.config(text=RANKS[self.rank])
+        self.texts.base_rank.config(text=_(RANKS[self.rank]))
 
     def _restoreGameHook(self, game):
         self.rank = game.loadinfo.dval.get('Rank')
@@ -161,7 +161,7 @@ class HitOrMiss(Game):
         return Game.getSnapshotHash(self) + str(self.rank)
 
     def parseGameInfo(self):
-        return RANKS[self.rank]
+        return _(RANKS[self.rank])
 
 
 class HitOrMissUnlimited(HitOrMiss):

@@ -26,6 +26,7 @@ from pysollib.gamedb import GI, GameInfo, registerGame
 from pysollib.games.canfield import Canfield_Hint
 from pysollib.hint import CautiousDefaultHint
 from pysollib.layout import Layout
+from pysollib.mygettext import _
 from pysollib.pysoltk import MfxCanvasText
 from pysollib.stack import \
         AC_RowStack, \
@@ -163,7 +164,7 @@ class Glenwood(Game):
         if self.base_rank is None:
             t = ""
         else:
-            t = RANKS[self.base_rank]
+            t = _(RANKS[self.base_rank])
         self.texts.info.config(text=t)
 
     shallHighlightMatch = Game._shallHighlightMatch_ACW

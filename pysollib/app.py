@@ -1130,7 +1130,8 @@ class Application:
         by_type = CSI.SUBTYPE_NAME.get(gi.category)
         if not by_type:
             return ""
-        return by_type.get(gi.subcategory, "")
+        name = by_type.get(gi.subcategory, "")
+        return _(name) if name else ""
 
     def isCardCountRelevant(self, gi):
         return (gi.category == GI.GC_TRUMP_ONLY or

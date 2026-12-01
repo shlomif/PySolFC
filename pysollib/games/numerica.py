@@ -830,7 +830,7 @@ class AnnoDomini(Numerica):
                 d = JACK
             s.cap.base_rank = d
             if self.preview <= 1:
-                label = RANKS[d][0]
+                label = _(RANKS[d])[0]
                 if label == "1":
                     label = "10"
                 s.texts.misc = MfxCanvasText(self.canvas,
@@ -856,7 +856,7 @@ class AnnoDomini(Numerica):
                 d = JACK
             s.cap.base_rank = i
             if self.preview <= 1:
-                label = RANKS[d][0]
+                label = _(RANKS[d])[0]
                 if label == "1":
                     label = "10"
                 s.texts.misc.config(text=label)

@@ -303,7 +303,7 @@ class AbstractHexADeckGame(Game):
             return _("Face-down")
         if card.suit > 3:
             return _("Wizard") + " " + self.WIZARDS[card.rank]
-        suit = SUITS_PL[card.suit]
+        suit = _(SUITS_PL[card.suit])
         rank = self.RANKS[card.rank]
         return rank + " - " + suit
 

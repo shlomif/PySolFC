@@ -69,7 +69,8 @@ class SelectCardsetData(SelectDialogTreeData):
             None, None, _("(no cardsets)"), key=None), ]
         #
         select_by_type = None
-        items = sorted(CSI.TYPE.items(), key=lambda x: x[1])
+        items = sorted(((k, _(v)) for k, v in CSI.TYPE.items()),
+                       key=lambda x: x[1])
         nodes = []
         for key, name in items:
             if manager.registered_types.get(key):
@@ -81,7 +82,8 @@ class SelectCardsetData(SelectDialogTreeData):
                 None, _("by Type"), tuple(nodes), expanded=1)
         #
         select_by_style = None
-        items = sorted(CSI.STYLE.items(), key=lambda x: x[1])
+        items = sorted(((k, _(v)) for k, v in CSI.STYLE.items()),
+                       key=lambda x: x[1])
         nodes = []
         for key, name in items:
             if manager.registered_styles.get(key):
@@ -97,7 +99,8 @@ class SelectCardsetData(SelectDialogTreeData):
                 None, _("by Style"), tuple(nodes))
         #
         select_by_nationality = None
-        items = sorted(CSI.NATIONALITY.items(), key=lambda x: x[1])
+        items = sorted(((k, _(v)) for k, v in CSI.NATIONALITY.items()),
+                       key=lambda x: x[1])
         nodes = []
         for key, name in items:
             if manager.registered_nationalities.get(key):
@@ -168,7 +171,8 @@ class SelectCardsetByTypeData(SelectDialogTreeData):
         self.no_contents = [SelectCardsetLeaf(
             None, None, _("(no cardsets)"), key=None), ]
         #
-        items = sorted(CSI.TYPE.items(), key=lambda x: x[1])
+        items = sorted(((k, _(v)) for k, v in CSI.TYPE.items()),
+                       key=lambda x: x[1])
         nodes = []
         for key, name in items:
             if manager.registered_types.get(key):
@@ -339,7 +343,7 @@ class SelectCardsetDialogWithPreview(MfxDialog):
             if not cs:
                 return
             # title = CARDSET+" "+cs.name
-            title = CARDSET.capitalize()+" "+cs.name
+            title = _(CARDSET).capitalize()+" "+cs.name
             CardsetInfoDialog(
                 self.top, title=title, cardset=cs, images=self.preview_images)
             return
@@ -431,17 +435,17 @@ class CardsetInfoDialog(MfxDialog):
                         padx=0, pady=5, ipadx=5, ipady=5)
         styles = nationalities = year = None
         if cardset.si.styles:
-            styles = '\n'.join(sorted([CSI.STYLE[i]
+            styles = '\n'.join(sorted([_(CSI.STYLE[i])
                                        for i in cardset.si.styles]))
         if cardset.si.nationalities:
-            nationalities = '\n'.join(sorted([CSI.NATIONALITY[i]
+            nationalities = '\n'.join(sorted([_(CSI.NATIONALITY[i])
                                               for i in
                                               cardset.si.nationalities]))
         if cardset.year:
             year = str(cardset.year)
         row = 0
         for n, t in (
-            (_('Type:'),          CSI.TYPE[cardset.type]),
+            (_('Type:'),          _(CSI.TYPE[cardset.type])),
             (_('Styles:'),        styles),
             (_('Nationality:'),   nationalities),
             (_('Year:'),          year),

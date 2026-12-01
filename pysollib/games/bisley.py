@@ -25,6 +25,7 @@ from pysollib.game import Game
 from pysollib.gamedb import GI, GameInfo, registerGame
 from pysollib.hint import CautiousDefaultHint
 from pysollib.layout import Layout
+from pysollib.mygettext import _
 from pysollib.pysoltk import MfxCanvasText
 from pysollib.stack import \
         AC_RowStack, \
@@ -324,7 +325,7 @@ class BoardPatience(Game):
         if not self.base_card:
             t = ""
         else:
-            t = RANKS[self.base_card.rank]
+            t = _(RANKS[self.base_card.rank])
         self.texts.info.config(text=t)
 
     def startGame(self):

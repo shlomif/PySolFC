@@ -1114,7 +1114,7 @@ class BearRiver(Fan):
         if not self.base_card:
             t = ""
         else:
-            t = RANKS[self.base_card.rank]
+            t = _(RANKS[self.base_card.rank])
         self.texts.info.config(text=t)
 
     def _restoreGameHook(self, game):

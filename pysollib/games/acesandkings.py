@@ -24,6 +24,7 @@
 from pysollib.game import Game
 from pysollib.gamedb import GI, GameInfo, registerGame
 from pysollib.layout import Layout
+from pysollib.mygettext import _
 from pysollib.pysoltk import MfxCanvasText
 from pysollib.stack import \
     BasicRowStack, \
@@ -95,7 +96,7 @@ class AcesAndKings(Game):
                                                      y + l.CH // 2,
                                                      anchor="center",
                                                      font=font)
-                    stack.texts.misc.config(text=(RANKS[i[0]][0]))
+                    stack.texts.misc.config(text=(_(RANKS[i[0]])[0]))
                 s.foundations.append(stack)
 
                 x = x + l.XS
@@ -112,7 +113,7 @@ class AcesAndKings(Game):
                                                      y + l.CH // 2,
                                                      anchor="center",
                                                      font=font)
-                    stack.texts.misc.config(text=(RANKS[i[1]][0]))
+                    stack.texts.misc.config(text=(_(RANKS[i[1]])[0]))
                 s.foundations.append(stack)
 
                 x = x + l.XS

@@ -896,7 +896,7 @@ class LOptionsMenuGenerator(LTreeGenerator):
                 cdict[cardset.type].append((i, cardset))
 
             for k in sorted(cdict.keys()):
-                name = CSI.TYPE_NAME[k]
+                name = _(CSI.TYPE_NAME[k])
                 csl = cdict[k]
                 csl.sort(key=lambda cst: getNaturalSortKey(cst[1].name))
                 rg1 = tv.add_node(LTreeNode(text=name), rg)

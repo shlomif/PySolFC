@@ -773,9 +773,10 @@ class SelectGameDialogWithPreview(SelectGameDialog):
         if info.si.game_type in GI.TYPE_NAMES:
             message += (" - " + _("Type:") + " " +
                         _(GI.TYPE_NAMES[info.si.game_type]))
-        if info.skill_level is not None:
+        skill_level = GI.SKILL_LEVELS.get(info.skill_level)
+        if skill_level is not None:
             message += (" - " + _("Skill Level:") + " " +
-                        GI.SKILL_LEVELS.get(info.skill_level))
+                        _(skill_level))
         self.app.speech.speak(message)
 
     def updatePreview(self, gameid, animations=10):
@@ -901,6 +902,8 @@ class SelectGameDialogWithPreview(SelectGameDialog):
         if gi.si.game_type in GI.TYPE_NAMES:
             type = _(GI.TYPE_NAMES[gi.si.game_type])
         skill_level = GI.SKILL_LEVELS.get(gi.skill_level)
+        if skill_level is not None:
+            skill_level = _(skill_level)
         if gi.redeals == -2:
             redeals = _('Variable')
         elif gi.redeals == -1:
@@ -971,20 +974,22 @@ class SearchCriteria:
         categoryOptions = {-1: ""}
         categoryOptions.update(CSI.TYPE_NAME)
         del categoryOptions[7]  # Navagraha Ganjifa is unused.
-        self.categoryOptions = dict((v, k) for k, v in categoryOptions.items())
+        self.categoryOptions = {
+            (_(v) if v else ""): k for k, v in categoryOptions.items()}
 
         self.subcategoryOptions = {"": -1}
 
-        subcategoryOptionsAll = {"": -1}
+        subcategoryOptionsAll = {-1: ""}
         for t in CSI.SUBTYPE_NAME.values():
             subcategoryOptionsAll.update(t)
-        self.subcategoryOptionsAll = dict((v, k) for k, v in
-                                          subcategoryOptionsAll.items())
+        self.subcategoryOptionsAll = {
+            (_(v) if v else ""): k for k, v in subcategoryOptionsAll.items()}
 
         typeOptions = {-1: ""}
         typeOptions.update(GI.TYPE_NAMES)
         del typeOptions[29]  # Simple games type is unused.
-        self.typeOptions = dict((v, k) for k, v in typeOptions.items())
+        self.typeOptions = {
+            (_(v) if v else ""): k for k, v in typeOptions.items()}
 
         self.deckOptions = {"": 0,
                             "1 deck games": 1,
@@ -994,7 +999,8 @@ class SearchCriteria:
 
         skillOptions = {-1: ""}
         skillOptions.update(GI.SKILL_LEVELS)
-        self.skillOptions = dict((v, k) for k, v in skillOptions.items())
+        self.skillOptions = {
+            (_(v) if v else ""): k for k, v in skillOptions.items()}
 
         self.deckOptions = {"": 0,
                             "1 deck games": 1,
@@ -1315,8 +1321,8 @@ class SelectGameAdvancedSearch(MfxDialog):
         if key in CSI.SUBTYPE_NAME:
             subcategoryOptions.update(CSI.SUBTYPE_NAME[key])
             self.subcategorySelect['state'] = 'readonly'
-            subcategoryOptions = dict((v, k) for k, v in
-                                      subcategoryOptions.items())
+            subcategoryOptions = {
+                (_(v) if v else ""): k for k, v in subcategoryOptions.items()}
             subcategoryOptionsK = sorted(subcategoryOptions.keys())
             self.subcategorySelect['values'] = subcategoryOptionsK
             if self.subcategory.get() not in subcategoryOptionsK:

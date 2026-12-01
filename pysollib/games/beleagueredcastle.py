@@ -27,6 +27,7 @@ from pysollib.hint import CautiousDefaultHint, FreeCellType_Hint
 from pysollib.hint import FreeCellSolverWrapper
 from pysollib.layout import Layout
 from pysollib.mfxutil import kwdefault
+from pysollib.mygettext import _
 from pysollib.pysoltk import MfxCanvasText
 from pysollib.stack import \
         InitialDealTalonStack, \
@@ -345,7 +346,7 @@ class CastlesEnd(Bastion):
         if not self.getState():
             t = ""
         else:
-            t = RANKS[self.base_rank]
+            t = _(RANKS[self.base_rank])
         self.texts.info.config(text=t)
 
     def getState(self):
@@ -421,7 +422,7 @@ class Chessboard(Fortress):
         t = ""
         for s in self.s.foundations:
             if s.cards:
-                t = RANKS[s.cards[0].rank]
+                t = _(RANKS[s.cards[0].rank])
                 break
         self.texts.info.config(text=t)
 

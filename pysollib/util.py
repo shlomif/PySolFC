@@ -34,7 +34,7 @@ import sys
 
 # PySol imports
 from pysollib.mfxutil import Image
-from pysollib.mygettext import _
+from pysollib.mygettext import n_
 from pysollib.settings import DATA_DIRS, TOOLKIT
 
 # ************************************************************************
@@ -42,9 +42,9 @@ from pysollib.settings import DATA_DIRS, TOOLKIT
 # ************************************************************************
 
 # Suits values are 0-3. This maps to colors 0-1.
-SUITS = (_("Club"), _("Spade"), _("Heart"), _("Diamond"))
-SUITS_PL = (_("Clubs"), _("Spades"), _("Hearts"), _("Diamonds"))
-COLORS = (_("black"), _("red"))
+SUITS = (n_("Club"), n_("Spade"), n_("Heart"), n_("Diamond"))
+SUITS_PL = (n_("Clubs"), n_("Spades"), n_("Hearts"), n_("Diamonds"))
+COLORS = (n_("black"), n_("red"))
 
 # Specific suits
 CLUB = 0
@@ -57,8 +57,8 @@ BLACK = 0
 RED = 1
 
 # Card ranks are 0-12.  We also define symbolic names for the picture cards.
-RANKS = (_("Ace"), "2", "3", "4", "5", "6", "7", "8", "9", "10",
-         _("Jack"), _("Queen"), _("King"))
+RANKS = (n_("Ace"), "2", "3", "4", "5", "6", "7", "8", "9", "10",
+         n_("Jack"), n_("Queen"), n_("King"))
 ACE = 0
 JACK = 10
 QUEEN = 11
@@ -79,7 +79,7 @@ NO_REDEAL = 0
 UNLIMITED_REDEALS = -1
 VARIABLE_REDEALS = -2
 
-CARDSET = _("cardset")
+CARDSET = n_("cardset")
 
 IMAGE_EXTENSIONS = (".gif", ".ppm", ".png")
 if os.name == "nt":

@@ -45,14 +45,14 @@ class BetsyRoss_Foundation(RK_FoundationStack):
             if len(self.cards) == 0:
                 if update_empty:
                     rank = self.cap.base_rank
-                    self.texts.misc.config(text=RANKS[rank])
+                    self.texts.misc.config(text=_(RANKS[rank]))
                 else:
                     self.texts.misc.config(text="")
             elif len(self.cards) == self.cap.max_cards:
                 self.texts.misc.config(text="")
             else:
                 rank = (self.cards[-1].rank + self.cap.dir) % self.cap.mod
-                self.texts.misc.config(text=RANKS[rank])
+                self.texts.misc.config(text=_(RANKS[rank]))
 
 
 class Calculation_RowStack(BasicRowStack):

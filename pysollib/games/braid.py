@@ -234,7 +234,7 @@ class Braid(Game):
         if not self.base_card:
             t = ""
         else:
-            t = self.RANKS[self.base_card.rank]
+            t = _(self.RANKS[self.base_card.rank])
             dir = self.getFoundationDir()
             if dir == 1:
                 t = t + _(" Ascending")

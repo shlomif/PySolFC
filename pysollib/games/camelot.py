@@ -580,8 +580,8 @@ class GrandmammasPatience(Game):
         if base_rank == ANY_RANK:
             t1 = t2 = ''
         else:
-            t1 = RANKS[base_rank]+_(" Descending")
-            t2 = RANKS[(base_rank+1) % 13]+_(" Ascending")
+            t1 = _(RANKS[base_rank])+_(" Descending")
+            t2 = _(RANKS[(base_rank+1) % 13])+_(" Ascending")
         self.s.foundations[0].texts.misc.config(text=t1)
         self.s.foundations[4].texts.misc.config(text=t2)
 

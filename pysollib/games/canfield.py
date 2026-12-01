@@ -173,7 +173,7 @@ class Canfield(Game):
         if not self.base_card:
             t = ""
         else:
-            t = RANKS[self.base_card.rank]
+            t = _(RANKS[self.base_card.rank])
         self.texts.info.config(text=t)
 
     #
@@ -223,7 +223,7 @@ class Canfield(Game):
     shallHighlightMatch = Game._shallHighlightMatch_ACW
 
     def parseGameInfo(self):
-        return _("Base rank: ") + RANKS[self.base_card.rank]
+        return _("Base rank: ") + _(RANKS[self.base_card.rank])
 
     def _restoreGameHook(self, game):
         self.base_card = self.cards[game.loadinfo.base_card_id]

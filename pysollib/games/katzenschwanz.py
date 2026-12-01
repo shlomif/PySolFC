@@ -26,6 +26,7 @@ from pysollib.gamedb import GI, GameInfo, registerGame
 from pysollib.hint import CautiousDefaultHint, FreeCellType_Hint
 from pysollib.hint import FreeCellSolverWrapper
 from pysollib.layout import Layout
+from pysollib.mygettext import _
 from pysollib.pysoltk import MfxCanvasText
 from pysollib.stack import \
         AC_RowStack, \
@@ -706,7 +707,7 @@ class StepUp(Game):
         if base_rank == ANY_RANK:
             t = ''
         else:
-            t = RANKS[base_rank]
+            t = _(RANKS[base_rank])
         self.texts.info.config(text=t)
 
     def _restoreGameHook(self, game):

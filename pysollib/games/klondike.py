@@ -251,7 +251,7 @@ class NineAcross(Klondike):
         if self.base_rank == ANY_RANK:
             t = ""
         else:
-            t = RANKS[self.base_rank]
+            t = _(RANKS[self.base_rank])
         self.texts.info.config(text=t)
 
     def _restoreGameHook(self, game):

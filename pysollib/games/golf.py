@@ -1069,14 +1069,14 @@ class Waterfall(Game):
         if len(f.cards) == 104:
             t = ''
         elif len(f.cards) == 0:
-            t = SUITS[0]
+            t = _(SUITS[0])
         else:
             c = f.cards[-1]
             if c.rank == KING:
                 suit = (c.suit+1) % 4
             else:
                 suit = c.suit
-            t = SUITS[suit]
+            t = _(SUITS[suit])
         f.texts.misc.config(text=t)
 
     shallHighlightMatch = Game._shallHighlightMatch_RK
@@ -1309,7 +1309,7 @@ class DevilsSolitaire(Game):
             t = ''
         else:
             c = r.cards[-1]
-            t = RANKS[(c.rank+1) % 13]
+            t = _(RANKS[(c.rank+1) % 13])
         f.texts.misc.config(text=t)
 
 

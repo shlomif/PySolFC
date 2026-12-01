@@ -412,8 +412,8 @@ class AccordionsRevenge(Accordion2):
             self.texts.base_rank.config(text=self.parseGameInfo())
 
     def parseGameInfo(self):
-        return _("Goal card: ") + RANKS[self.finalrank] + \
-            ' - ' + SUITS_PL[self.finalsuit]
+        return _("Goal card: ") + _(RANKS[self.finalrank]) + \
+            ' - ' + _(SUITS_PL[self.finalsuit])
 
 # ************************************************************************
 # * Decade

@@ -97,7 +97,7 @@ def createOtherGraphicsMenu(menubar, menu):
                 or f == "none":
             name = f.replace('_', ' ').capitalize()
             submenu.add_radiobutton(
-                label=name,
+                label=_(name),
                 variable=menubar.tkopt.button_icon_style,
                 value=f, command=menubar.mOptButtonIconStyle)
     data_dir = os.path.join(menubar.app.dataloader.dir, 'images', 'demo')
@@ -1506,8 +1506,10 @@ class PysolMenubarTkCommon:
     #
 
     DEFAULTEXTENSION = ".pso"
-    FILETYPES = ((_("%s files") % TITLE, "*" + DEFAULTEXTENSION),
-                 (_("All files"), "*"))
+
+    def _getFileTypes(self):
+        return ((_("%s files") % TITLE, "*" + self.DEFAULTEXTENSION),
+                (_("All files"), "*"))
 
     def mAddFavor(self, *event):
         gameid = self.app.game.id
@@ -1543,7 +1545,7 @@ class PysolMenubarTkCommon:
         if not idir:
             idir = self.app.dn.savegames
         d = tkinter.filedialog.Open()
-        filename = d.show(filetypes=self.FILETYPES,
+        filename = d.show(filetypes=self._getFileTypes(),
                           defaultextension=self.DEFAULTEXTENSION,
                           initialdir=idir, initialfile=ifile)
         if filename:
@@ -1580,7 +1582,7 @@ Unsupported game for export.
             idir = self.app.dn.boards
         # print self.game.filename, ifile
         d = tkinter.filedialog.SaveAs()
-        filename = d.show(filetypes=self.FILETYPES,
+        filename = d.show(filetypes=self._getFileTypes(),
                           defaultextension=self.DEFAULTEXTENSION,
                           initialdir=idir, initialfile=ifile)
         if filename:
@@ -1614,7 +1616,7 @@ Unsupported game for import.
         d = tkinter.filedialog.Open()
         key = 'PYSOL_DEBUG_IMPORT'
         if key not in os.environ:
-            filename = d.show(filetypes=self.FILETYPES,
+            filename = d.show(filetypes=self._getFileTypes(),
                               defaultextension=self.DEFAULTEXTENSION,
                               initialdir=idir, initialfile=ifile)
         else:
@@ -1659,7 +1661,7 @@ Unsupported game for import.
             idir = self.app.dn.savegames
         # print self.game.filename, ifile
         d = tkinter.filedialog.SaveAs()
-        filename = d.show(filetypes=self.FILETYPES,
+        filename = d.show(filetypes=self._getFileTypes(),
                           defaultextension=self.DEFAULTEXTENSION,
                           initialdir=idir, initialfile=ifile)
         if filename:

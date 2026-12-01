@@ -27,7 +27,7 @@ import re
 import traceback
 
 from pysollib.mfxutil import Image, KwStruct, Struct, USE_PIL
-from pysollib.mygettext import _, pgettext
+from pysollib.mygettext import _, n_
 from pysollib.settings import DEBUG
 
 # ************************************************************************
@@ -203,45 +203,45 @@ class CSI:
     SUBTYPE_10X10 = 10
 
     TYPE = {
-        1:  _("French type (52-54 cards)"),
-        2:  _("Hanafuda type (48 cards)"),
-        3:  _("Tarock type (78 cards)"),
-        4:  _("Mahjongg type (42 tiles)"),
-        5:  _("Hex A Deck type (68 cards)"),
-        6:  _("Mughal Ganjifa type (96 cards)"),
-        7:  _("Navagraha Ganjifa type (108 cards)"),
-        8:  _("Dashavatara Ganjifa type (120 cards)"),
-        9:  _("Trumps only type (variable cards)"),
-        10: _("Matching type (variable cards)"),
-        11: _("Puzzle type (variable pieces)"),
-        12: _("Ishido type (36 tiles)")
+        1:  n_("French type (52-54 cards)"),
+        2:  n_("Hanafuda type (48 cards)"),
+        3:  n_("Tarock type (78 cards)"),
+        4:  n_("Mahjongg type (42 tiles)"),
+        5:  n_("Hex A Deck type (68 cards)"),
+        6:  n_("Mughal Ganjifa type (96 cards)"),
+        7:  n_("Navagraha Ganjifa type (108 cards)"),
+        8:  n_("Dashavatara Ganjifa type (120 cards)"),
+        9:  n_("Trumps only type (variable cards)"),
+        10: n_("Matching type (variable cards)"),
+        11: n_("Puzzle type (variable pieces)"),
+        12: n_("Ishido type (36 tiles)")
     }
 
     TYPE_NAME = {
-        1:  _("French"),
-        2:  _("Hanafuda"),
-        3:  _("Tarock"),
-        4:  _("Mahjongg"),
-        5:  _("Hex A Deck"),
-        6:  _("Mughal Ganjifa"),
-        7:  _("Navagraha Ganjifa"),
-        8:  _("Dashavatara Ganjifa"),
-        9:  _("Trumps only"),
-        10: _("Matching"),
-        11: _("Puzzle"),
-        12: _("Ishido")
+        1:  n_("French"),
+        2:  n_("Hanafuda"),
+        3:  n_("Tarock"),
+        4:  n_("Mahjongg"),
+        5:  n_("Hex A Deck"),
+        6:  n_("Mughal Ganjifa"),
+        7:  n_("Navagraha Ganjifa"),
+        8:  n_("Dashavatara Ganjifa"),
+        9:  n_("Trumps only"),
+        10: n_("Matching"),
+        11: n_("Puzzle"),
+        12: n_("Ishido")
     }
 
     SUBTYPE_NAME = {
-        1:  {0: _("No Jokers"), 1: _("Joker Deck")},
-        11: {3: _("3x3"),
-             4: _("4x4"),
-             5: _("5x5"),
-             6: _("6x6"),
-             7: _("7x7"),
-             8: _("8x8"),
-             9: _("9x9"),
-             10: _("10x10")}
+        1:  {0: n_("No Jokers"), 1: n_("Joker Deck")},
+        11: {3: n_("3x3"),
+             4: n_("4x4"),
+             5: n_("5x5"),
+             6: n_("6x6"),
+             7: n_("7x7"),
+             8: n_("8x8"),
+             9: n_("9x9"),
+             10: n_("10x10")}
     }
 
     TYPE_ID = {
@@ -306,70 +306,70 @@ class CSI:
 
     # cardset styles
     STYLE = {
-        35: _("Abstract"),              #
-        1:  _("Adult"),                 #
-        2:  _("Animals"),               #
-        3:  _("Anime"),                 #
-        4:  _("Art"),                   #
-        5:  _("Cartoons"),              #
-        6:  _("Children"),              #
-        7:  _("Classic Look"),          #
-        8:  _("Collectors"),            # scanned collectors cardsets
-        9:  _("Computers"),             #
-        36: _("Divination"),            # e.g. fortunetelling decks
-        10:  _("Engines"),              #
-        11:  _("Fantasy"),              #
-        37:  _("Four Color"),           #
-        30:  _("Ganjifa"),              #
-        12:  _("Hanafuda"),             #
-        29:  _("Hex A Deck"),           #
-        13:  _("Holiday"),              #
-        34:  _("Ishido"),               #
-        28:  _("Mahjongg"),             #
-        32:  _("Matching"),             #
-        38:  _("Monochrome"),           #
-        14:  _("Movies"),               #
-        31:  _("Matrix"),               #
-        15:  _("Music"),                #
-        16:  _("Nature"),               #
-        17:  _("Operating Systems"),    # e.g. cards with Linux logos
-        19:  _("People"),               # famous people
-        20:  _("Places"),               #
-        21:  _("Plain"),                #
-        22:  _("Products"),             #
-        33:  _("Puzzle"),               #
-        18:  _("Round Cardsets"),       #
-        23:  _("Science Fiction"),      #
-        24:  _("Sports"),               #
-        27:  _("Tarock"),               #
-        25:  _("Vehicles"),             #
-        26:  _("Video Games"),          #
+        35: n_("Abstract"),              #
+        1:  n_("Adult"),                 #
+        2:  n_("Animals"),               #
+        3:  n_("Anime"),                 #
+        4:  n_("Art"),                   #
+        5:  n_("Cartoons"),              #
+        6:  n_("Children"),              #
+        7:  n_("Classic Look"),          #
+        8:  n_("Collectors"),            # scanned collectors cardsets
+        9:  n_("Computers"),             #
+        36: n_("Divination"),            # e.g. fortunetelling decks
+        10:  n_("Engines"),              #
+        11:  n_("Fantasy"),              #
+        37:  n_("Four Color"),           #
+        30:  n_("Ganjifa"),              #
+        12:  n_("Hanafuda"),             #
+        29:  n_("Hex A Deck"),           #
+        13:  n_("Holiday"),              #
+        34:  n_("Ishido"),               #
+        28:  n_("Mahjongg"),             #
+        32:  n_("Matching"),             #
+        38:  n_("Monochrome"),           #
+        14:  n_("Movies"),               #
+        31:  n_("Matrix"),               #
+        15:  n_("Music"),                #
+        16:  n_("Nature"),               #
+        17:  n_("Operating Systems"),    # e.g. cards with Linux logos
+        19:  n_("People"),               # famous people
+        20:  n_("Places"),               #
+        21:  n_("Plain"),                #
+        22:  n_("Products"),             #
+        33:  n_("Puzzle"),               #
+        18:  n_("Round Cardsets"),       #
+        23:  n_("Science Fiction"),      #
+        24:  n_("Sports"),               #
+        27:  n_("Tarock"),               #
+        25:  n_("Vehicles"),             #
+        26:  n_("Video Games"),          #
     }
 
     # cardset nationality (suit and rank symbols)
     NATIONALITY = {
-        1021:  _("Australia"),         #
-        1001:  _("Austria"),           #
-        1019:  _("Belgium"),           #
-        1010:  _("Canada"),            #
-        1011:  _("China"),             #
-        1012:  _("Czech Republic"),    #
-        1013:  _("Denmark"),           #
-        1003:  _("England"),           #
-        1004:  _("France"),            #
-        1006:  _("Germany"),           #
-        1014:  _("Great Britain"),     #
-        1015:  _("Hungary"),           #
-        1020:  _("India"),             #
-        1005:  _("Italy"),             #
-        1016:  _("Japan"),             #
-        1002:  _("Netherlands"),       #
-        1022:  _("Portugal"),          #
-        1007:  _("Russia"),            #
-        1008:  _("Spain"),             #
-        1017:  _("Sweden"),            #
-        1009:  _("Switzerland"),       #
-        1018:  _("USA"),               #
+        1021:  n_("Australia"),         #
+        1001:  n_("Austria"),           #
+        1019:  n_("Belgium"),           #
+        1010:  n_("Canada"),            #
+        1011:  n_("China"),             #
+        1012:  n_("Czech Republic"),    #
+        1013:  n_("Denmark"),           #
+        1003:  n_("England"),           #
+        1004:  n_("France"),            #
+        1006:  n_("Germany"),           #
+        1014:  n_("Great Britain"),     #
+        1015:  n_("Hungary"),           #
+        1020:  n_("India"),             #
+        1005:  n_("Italy"),             #
+        1016:  n_("Japan"),             #
+        1002:  n_("Netherlands"),       #
+        1022:  n_("Portugal"),          #
+        1007:  n_("Russia"),            #
+        1008:  n_("Spain"),             #
+        1017:  n_("Sweden"),            #
+        1009:  n_("Switzerland"),       #
+        1018:  n_("USA"),               #
     }
 
     # cardset creation date
@@ -390,12 +390,12 @@ class CSI:
     }
 
     SIZE_NAME = {
-        1:  _("Tiny"),
-        2:  _("Small"),
-        3:  pgettext("size", "Medium"),
-        4:  _("Large"),
-        5:  _("Extra Large"),
-        6:  _("Hi-Res"),
+        1:  n_("Tiny"),
+        2:  n_("Small"),
+        3:  "Medium",
+        4:  n_("Large"),
+        5:  n_("Extra Large"),
+        6:  n_("Hi-Res"),
     }
 
 
@@ -653,16 +653,16 @@ class CardsetManager(ResourceManager):
         }
         for t, t_v in required_types.items():
             if t not in self.registered_types:
-                missing.append(CSI.TYPE_NAME[t])
+                missing.append(_(CSI.TYPE_NAME[t]))
             else:
                 if len(t_v) > 0:
                     for tt in t_v:
                         if tt not in self.registered_subtypes[t]:
-                            missing.append(CSI.TYPE_NAME[t] + " (" +
-                                           CSI.SUBTYPE_NAME[t][tt] + ")")
+                            missing.append(_(CSI.TYPE_NAME[t]) + " (" +
+                                           _(CSI.SUBTYPE_NAME[t][tt]) + ")")
                 if t in required_cards_needed:
                     if self.type_max_cards[t] < required_cards_needed[t]:
-                        missing.append(CSI.TYPE_NAME[t] + " (" +
+                        missing.append(_(CSI.TYPE_NAME[t]) + " (" +
                                        _("With %(cards)d or more cards" + ")")
                                        % {'cards': required_cards_needed[t]})
 

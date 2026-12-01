@@ -26,7 +26,7 @@ import tkinter
 import tkinter.ttk as ttk
 
 from pysollib.mfxutil import KwStruct, USE_PIL
-from pysollib.mygettext import _
+from pysollib.mygettext import _, pgettext
 from pysollib.resource import CSI, getNaturalSortKey
 from pysollib.speech import Speech
 from pysollib.ui.tktile.selecttree import SelectDialogTreeData
@@ -73,7 +73,8 @@ class SelectCardsetData(SelectDialogTreeData):
             None, None, _("(no cardsets)"), key=None), ]
         #
         select_by_type = None
-        items = sorted(CSI.TYPE.items(), key=lambda x: x[1])
+        items = sorted(((k, _(v)) for k, v in CSI.TYPE.items()),
+                       key=lambda x: x[1])
         nodes = []
         for key, name in items:
             if manager.registered_types.get(key):
@@ -85,7 +86,8 @@ class SelectCardsetData(SelectDialogTreeData):
                 None, _("by Type"), tuple(nodes), expanded=1)
         #
         select_by_style = None
-        items = sorted(CSI.STYLE.items(), key=lambda x: x[1])
+        items = sorted(((k, _(v)) for k, v in CSI.STYLE.items()),
+                       key=lambda x: x[1])
         nodes = []
         for key, name in items:
             if manager.registered_styles.get(key):
@@ -101,7 +103,8 @@ class SelectCardsetData(SelectDialogTreeData):
                 None, _("by Style"), tuple(nodes))
         #
         select_by_nationality = None
-        items = sorted(CSI.NATIONALITY.items(), key=lambda x: x[1])
+        items = sorted(((k, _(v)) for k, v in CSI.NATIONALITY.items()),
+                       key=lambda x: x[1])
         nodes = []
         for key, name in items:
             if manager.registered_nationalities.get(key):
@@ -173,7 +176,8 @@ class SelectCardsetByTypeData(SelectDialogTreeData):
         self.no_contents = [SelectCardsetLeaf(None, None, _("(no cardsets)"),
                             key=None), ]
         #
-        items = sorted(CSI.TYPE.items(), key=lambda x: x[1])
+        items = sorted(((k, _(v)) for k, v in CSI.TYPE.items()),
+                       key=lambda x: x[1])
         nodes = []
         for key, name in items:
             if manager.registered_types.get(key):
@@ -485,8 +489,8 @@ class SelectCardsetDialogWithPreview(MfxDialog):
             cs = self.manager.get(self.tree.selection_key)
             if not cs:
                 return
-            # title = CARDSET+" "+cs.name
-            title = CARDSET.capitalize()+" "+cs.name
+
+            title = _(CARDSET).capitalize() + " " + cs.name
             d = CardsetInfoDialog(self.top, title=title, cardset=cs,
                                   images=self.preview_images)
             try:
@@ -740,24 +744,29 @@ class CardsetInfoDialog(MfxDialog):
         row += 1
         styles = nationalities = year = None
         if cardset.si.styles:
-            styles = '\n'.join(sorted([CSI.STYLE[i]
+            styles = '\n'.join(sorted([_(CSI.STYLE[i])
                                        for i in cardset.si.styles]))
         if cardset.si.nationalities:
-            nationalities = '\n'.join(sorted([CSI.NATIONALITY[i]
+            nationalities = '\n'.join(sorted([_(CSI.NATIONALITY[i])
                                               for i in
                                               cardset.si.nationalities]))
         if cardset.year:
             year = str(cardset.year)
+        size_name = CSI.SIZE_NAME.get(cardset.si.size)
+        if cardset.si.size == CSI.SIZE_MEDIUM:
+            size_name = pgettext("size", "Medium")
+        elif size_name is not None:
+            size_name = _(size_name)
         frow = 0
         screenreadertext = ""
         for n, t in (
-            (_('Type:'),          CSI.TYPE[cardset.type]),
+            (_('Type:'),          _(CSI.TYPE[cardset.type])),
             (_('Styles:'),        styles),
             (_('Nationality:'),   nationalities),
             (_('Year:'),          year),
             (_('Num. cards:'),    str(cardset.ncards)),
             (_('Size:'), '%d x %d (%s)' % (cardset.CARDW, cardset.CARDH,
-                                           CSI.SIZE_NAME.get(cardset.si.size)))
+                                           size_name))
                 ):
             if t is not None:
                 label = ttk.Label(info_frame, text=n,
@@ -840,33 +849,37 @@ class SearchCriteria:
         for key, name in CSI.TYPE_NAME.items():
             if manager.registered_types.get(key):
                 typeOptions[key] = name
-        self.typeOptions = dict((v, k) for k, v in typeOptions.items())
+        self.typeOptions = {
+            (_(v) if v else ""): k for k, v in typeOptions.items()}
 
         self.subtypeOptions = {"": -1}
 
-        subtypeOptionsAll = {"": -1}
+        subtypeOptionsAll = {-1: ""}
         for t in CSI.SUBTYPE_NAME.values():
             subtypeOptionsAll.update(t)
-        self.subtypeOptionsAll = dict((v, k) for k, v in
-                                      subtypeOptionsAll.items())
+        self.subtypeOptionsAll = {
+            (_(v) if v else ""): k for k, v in subtypeOptionsAll.items()}
 
         styleOptions = {-1: ""}
         for key, name in CSI.STYLE.items():
             if manager.registered_styles.get(key):
                 styleOptions[key] = name
-        self.styleOptions = dict((v, k) for k, v in styleOptions.items())
+        self.styleOptions = {
+            (_(v) if v else ""): k for k, v in styleOptions.items()}
 
         dateOptions = {-1: ""}
         for key, name in CSI.DATE.items():
             if manager.registered_dates.get(key):
                 dateOptions[key] = name
-        self.dateOptions = dict((v, k) for k, v in dateOptions.items())
+        self.dateOptions = {
+            (_(v) if v else ""): k for k, v in dateOptions.items()}
 
         natOptions = {-1: ""}
         for key, name in CSI.NATIONALITY.items():
             if manager.registered_nationalities.get(key):
                 natOptions[key] = name
-        self.natOptions = dict((v, k) for k, v in natOptions.items())
+        self.natOptions = {
+            (_(v) if v else ""): k for k, v in natOptions.items()}
 
 
 class SelectCardsetAdvancedSearch(MfxDialog):
@@ -1005,8 +1018,8 @@ class SelectCardsetAdvancedSearch(MfxDialog):
         if key in CSI.SUBTYPE_NAME:
             subtypeOptions.update(CSI.SUBTYPE_NAME[key])
             self.subtypeSelect['state'] = 'readonly'
-            subtypeOptions = dict((v, k) for k, v in
-                                  subtypeOptions.items())
+            subtypeOptions = {
+                (_(v) if v else ""): k for k, v in subtypeOptions.items()}
             subtypeOptionsK = sorted(subtypeOptions.keys())
             self.subtypeSelect['values'] = subtypeOptionsK
             if self.subtype.get() not in subtypeOptionsK:

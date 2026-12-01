@@ -315,7 +315,7 @@ class FourByFour(Game):
             if f.cap.base_rank == ANY_RANK:
                 t = ''
             else:
-                r = RANKS[f.cap.base_rank]
+                r = _(RANKS[f.cap.base_rank])
                 n = 4*decks
                 t = '%s (%d)' % (r, n)
         elif len(f.cards) == 52*decks:
@@ -328,7 +328,7 @@ class FourByFour(Game):
                 n = 4*decks
                 r = (r+1) % f.cap.mod
             r = r % 13
-            r = RANKS[r]
+            r = _(RANKS[r])
             t = '%s (%d)' % (r, n)
         f.texts.misc.config(text=t)
 

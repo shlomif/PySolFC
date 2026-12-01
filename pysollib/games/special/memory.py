@@ -204,7 +204,8 @@ class Memory24(Game):
         if self.gameinfo.suits or not card.face_up:
             return Game.parseCard(self, card)
         if self.app.cardset.type == GI.GC_FRENCH:
-            return RANKS[card.rank % 13] + " - " + SUITS_PL[card.rank // 13]
+            return (_(RANKS[card.rank % 13]) + " - " +
+                    _(SUITS_PL[card.rank // 13]))
         return str(card.rank + 1)
 
     def canSaveGame(self):

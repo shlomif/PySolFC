@@ -182,11 +182,11 @@ class GI:
     }
 
     SKILL_LEVELS = {
-        SL_LUCK: _('Luck only'),
-        SL_MOSTLY_LUCK: _('Mostly luck'),
-        SL_BALANCED: _('Balanced'),
-        SL_MOSTLY_SKILL: _('Mostly skill'),
-        SL_SKILL: _('Skill only'),
+        SL_LUCK: n_('Luck only'),
+        SL_MOSTLY_LUCK: n_('Mostly luck'),
+        SL_BALANCED: n_('Balanced'),
+        SL_MOSTLY_SKILL: n_('Mostly skill'),
+        SL_SKILL: n_('Skill only'),
     }
 
     #      SELECT_GAME_BY_TYPE = []

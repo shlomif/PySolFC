@@ -587,6 +587,8 @@ class SelectGameDialogWithPreview(SelectGameDialog):
         if gi.si.game_type in GI.TYPE_NAMES:
             type = _(GI.TYPE_NAMES[gi.si.game_type])
         skill_level = GI.SKILL_LEVELS.get(gi.skill_level)
+        if skill_level is not None:
+            skill_level = _(skill_level)
         if gi.redeals == -2:
             redeals = _('variable')
         elif gi.redeals == -1:

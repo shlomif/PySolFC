@@ -169,7 +169,7 @@ class Dial(Game):
             stack.getBottomImage = stack._getReserveBottomImage
             s.foundations.append(stack)
             if self.preview <= 1:
-                label = RANKS[rank][0]
+                label = _(RANKS[rank])[0]
                 if label == "1":
                     label = "10"
                 stack.texts.misc = MfxCanvasText(self.canvas,
@@ -625,7 +625,7 @@ class Clock(Game):
             stack.SHRINK_FACTOR = 1
             s.rows.append(stack)
             if self.preview <= 1:
-                label = RANKS[row_rank][0]
+                label = _(RANKS[row_rank])[0]
                 if label == "1":
                     label = "10"
                 stack.texts.misc = MfxCanvasText(self.canvas,
@@ -649,7 +649,7 @@ class Clock(Game):
                                              y + l.CH // 2,
                                              anchor="center",
                                              font=font)
-            stack.texts.misc.config(text=(RANKS[row_rank][0]))
+            stack.texts.misc.config(text=(_(RANKS[row_rank])[0]))
 
         if self.HAS_WASTE:
             x, y = l.XM, l.YM

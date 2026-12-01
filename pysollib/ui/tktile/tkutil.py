@@ -75,6 +75,23 @@ def restore_window_geometry(window, opt):
     x, y, w, h = opt.window_geometry
     if w <= 0 or h <= 0:
         return
+    if WIN_SYSTEM == "win32":
+        # Tk's screen size describes the primary monitor - checking against
+        # it would reject valid positions on secondary monitors.
+        import ctypes
+        from ctypes import wintypes
+
+        monitor_from_rect = ctypes.windll.user32.MonitorFromRect
+        monitor_from_rect.argtypes = [ctypes.POINTER(wintypes.RECT),
+                                      wintypes.DWORD]
+        monitor_from_rect.restype = wintypes.HANDLE
+        rect = wintypes.RECT(x, y, x + w, y + h)
+        if not monitor_from_rect(ctypes.byref(rect), 0):
+            # The saved monitor was removed. Fix window geometry before
+            # maximizing, otherwise restoring may send the window off-screen
+            # again.
+            x = y = 0
+            opt.window_geometry = (x, y, w, h)
     try:
         window.wm_geometry("%dx%d+%d+%d" % (w, h, x, y))
     except tkinter.TclError:
